@@ -6,7 +6,7 @@ topics were retrieved, which route was taken, why). That inspectability is what
 makes the behaviours testable.
 """
 
-from __future__ import annotations
+from __future__ import annotations      # "treat type hints as text, don't run them."
 
 from dataclasses import dataclass, field
 from enum import Enum
