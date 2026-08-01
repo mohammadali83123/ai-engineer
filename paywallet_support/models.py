@@ -27,7 +27,7 @@ class Route(str, Enum):
     REFUSE_OUT_OF_SCOPE = "refuse_out_of_scope"  # no approved answer exists
     ESCALATE = "escalate"                      # a human should take this
 
-
+# frozen=True = you can't change it after it's created (safety nicety).
 @dataclass(frozen=True)
 class Topic:
     """One approved help-center section from knowledge.md."""
@@ -60,7 +60,7 @@ class Decision:
 
     route: Route
     reason: str                       # short, human-readable rationale (also shown in traces)
-    topics: list[Retrieved] = field(default_factory=list)
+    topics: list[Retrieved] = field(default_factory=list)  # default_factory=list gives each Decision its own fresh list
     signals: list[str] = field(default_factory=list)  # account anomalies that fired
     handoff_note: str = ""            # what a human agent would need to know (internal)
     note: str = ""                    # a safe, customer-facing context note (optional)
